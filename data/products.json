@@ -1,0 +1,233 @@
+[
+  {
+    "id": "seed-1",
+    "slug": "arduino-uno-r3-atmega328p",
+    "name": "Arduino Uno R3 (ATmega328P)",
+    "description": "The standard board for learning Arduino programming. ATmega328P, 14 digital pins, 6 analog inputs, USB cable included. Works with every beginner tutorial and most school projects.",
+    "price": 1500,
+    "category": "Microcontrollers",
+    "image": "",
+    "inStock": true,
+    "featured": true
+  },
+  {
+    "id": "seed-2",
+    "slug": "esp32-devkit-v1-wifi-bluetooth",
+    "name": "ESP32 DevKit V1 (WiFi + Bluetooth)",
+    "description": "Dual-core ESP32 with built-in WiFi and Bluetooth. The go-to board for IoT projects, web dashboards and wireless sensor nodes.",
+    "price": 1300,
+    "category": "Microcontrollers",
+    "image": "",
+    "inStock": true,
+    "featured": true
+  },
+  {
+    "id": "seed-3",
+    "slug": "arduino-nano-ch340",
+    "name": "Arduino Nano (CH340)",
+    "description": "Small Arduino board that fits on a breadboard. Same ATmega328P as the Uno, good for compact builds.",
+    "price": 950,
+    "category": "Microcontrollers",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-4",
+    "slug": "arduino-mega-2560",
+    "name": "Arduino Mega 2560",
+    "description": "54 digital pins and 4 hardware serial ports. For projects with many sensors, displays or relays.",
+    "price": 2800,
+    "category": "Microcontrollers",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-5",
+    "slug": "esp8266-nodemcu-v3",
+    "name": "ESP8266 NodeMCU V3",
+    "description": "Low-cost WiFi microcontroller. Great for simple IoT projects, RFID attendance systems and home automation.",
+    "price": 850,
+    "category": "Microcontrollers",
+    "image": "",
+    "inStock": true,
+    "featured": true
+  },
+  {
+    "id": "seed-6",
+    "slug": "irfz44n-n-channel-power-mosfet",
+    "name": "IRFZ44N N-Channel Power MOSFET",
+    "description": "55V, 49A power MOSFET in a TO-220 package. Standard gate drive, so it needs about 10V on the gate for full turn-on.",
+    "price": 120,
+    "category": "MOSFETs & Transistors",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-7",
+    "slug": "irlz44n-logic-level-mosfet",
+    "name": "IRLZ44N Logic-Level MOSFET",
+    "description": "Logic-level N-channel MOSFET that switches fully from 5V Arduino pins. Use it for motors, LED strips and pumps.",
+    "price": 150,
+    "category": "MOSFETs & Transistors",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-8",
+    "slug": "irf540n-n-channel-mosfet",
+    "name": "IRF540N N-Channel MOSFET",
+    "description": "100V, 33A MOSFET in a TO-220 package for motor control, inverters and DC-DC converters.",
+    "price": 130,
+    "category": "MOSFETs & Transistors",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-9",
+    "slug": "bc547-npn-transistor-pack-of-10",
+    "name": "BC547 NPN Transistor (pack of 10)",
+    "description": "General-purpose NPN transistors for switching small loads, LED drivers and sensing circuits.",
+    "price": 100,
+    "category": "MOSFETs & Transistors",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-10",
+    "slug": "dht22-temperature-humidity-sensor",
+    "name": "DHT22 Temperature & Humidity Sensor",
+    "description": "Digital temperature and humidity sensor, more accurate than the DHT11. Works with Arduino and ESP32.",
+    "price": 650,
+    "category": "Sensors",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-11",
+    "slug": "hc-sr04-ultrasonic-distance-sensor",
+    "name": "HC-SR04 Ultrasonic Distance Sensor",
+    "description": "Measures distance from 2 cm to about 4 m. Used in water level monitors, parking sensors and robots.",
+    "price": 300,
+    "category": "Sensors",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-12",
+    "slug": "mfrc522-rfid-module-cards",
+    "name": "MFRC522 RFID Module + Cards",
+    "description": "13.56 MHz RFID reader with a card and key tag. Build attendance systems and access control.",
+    "price": 550,
+    "category": "Sensors",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-13",
+    "slug": "sg90-micro-servo-motor",
+    "name": "SG90 Micro Servo Motor",
+    "description": "Small 180° servo for robot arms, door latches and pan-tilt mounts.",
+    "price": 350,
+    "category": "Motors & Drivers",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-14",
+    "slug": "l298n-dual-motor-driver",
+    "name": "L298N Dual Motor Driver",
+    "description": "Drives two DC motors or one stepper motor. Handles up to 2A per channel.",
+    "price": 450,
+    "category": "Motors & Drivers",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-15",
+    "slug": "5v-relay-module-1-channel",
+    "name": "5V Relay Module (1 channel)",
+    "description": "Opto-isolated relay board to switch mains appliances or pumps from an Arduino or ESP32.",
+    "price": 250,
+    "category": "Motors & Drivers",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-16",
+    "slug": "16x2-lcd-with-i2c-backpack",
+    "name": "16x2 LCD with I2C Backpack",
+    "description": "Character LCD with an I2C adapter, so it needs only 4 wires. Easy to use with Arduino and ESP32.",
+    "price": 600,
+    "category": "Displays",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-17",
+    "slug": "resistor-assortment-kit-600-pcs",
+    "name": "Resistor Assortment Kit (600 pcs)",
+    "description": "Common values from 10Ω to 1MΩ, 1/4 W, sorted and labelled. A must-have for any electronics bench.",
+    "price": 900,
+    "category": "Resistors & Capacitors",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-18",
+    "slug": "tp4056-li-ion-charging-module-usb-c",
+    "name": "TP4056 Li-ion Charging Module (USB-C)",
+    "description": "Charges single 18650 and other 3.7V lithium cells at up to 1A. Versions with protection circuit available.",
+    "price": 180,
+    "category": "Power & Charging",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-19",
+    "slug": "solderless-breadboard-830-points",
+    "name": "Solderless Breadboard (830 points)",
+    "description": "Full-size breadboard for prototyping circuits without soldering.",
+    "price": 450,
+    "category": "Kits & Accessories",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-20",
+    "slug": "jumper-wire-set-120-pcs",
+    "name": "Jumper Wire Set (120 pcs)",
+    "description": "Male-male, male-female and female-female jumper wires for breadboard prototyping.",
+    "price": 350,
+    "category": "Kits & Accessories",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "seed-21",
+    "slug": "soldering-iron-kit-with-solder-stand",
+    "name": "Soldering Iron Kit with Solder & Stand",
+    "description": "Adjustable-temperature soldering iron with stand, solder wire and a tip cleaner. A good starting kit for students.",
+    "price": 1800,
+    "category": "Tools & Soldering",
+    "image": "",
+    "inStock": true,
+    "featured": false
+  }
+]

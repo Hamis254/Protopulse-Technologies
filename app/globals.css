@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Palette: solder-mask green, ENIG gold, board paper, silkscreen ink */
+@layer base {
+  :root {
+    --background: 75 14% 95%;
+    --foreground: 160 51% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 51% 8%;
+    --primary: 163 62% 14%;
+    --primary-foreground: 75 14% 95%;
+    --secondary: 103 16% 92%;
+    --secondary-foreground: 160 51% 8%;
+    --muted: 103 16% 92%;
+    --muted-foreground: 151 13% 34%;
+    --accent: 42 63% 48%;
+    --accent-foreground: 160 51% 8%;
+    --destructive: 0 70% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 145 15% 78%;
+    --input: 145 15% 70%;
+    --ring: 42 63% 48%;
+    --radius: 0.375rem;
+  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-background text-foreground font-sans antialiased; overflow-x: hidden; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+}
+
+.prose-pp p { @apply mb-4 leading-7 text-foreground/90; max-width: 68ch; }
+.prose-pp h2 { @apply mt-10 mb-3 text-2xl font-semibold; }
+.prose-pp ul { @apply mb-4 ml-5 list-disc space-y-1.5; max-width: 68ch; }
+.prose-pp ol { @apply mb-4 ml-5 list-decimal space-y-1.5; max-width: 68ch; }
