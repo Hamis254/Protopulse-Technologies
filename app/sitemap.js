@@ -3,7 +3,7 @@ import { listProducts } from "@/lib/store";
 import { PROJECTS } from "@/lib/projects";
 import { GUIDES } from "@/lib/guides";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export default async function sitemap() {
   const now = new Date();
@@ -19,7 +19,6 @@ export default async function sitemap() {
     u("/academy", 0.9),
     u("/guides", 0.8),
     ...GUIDES.map((g) => u(`/guides/${g.slug}`, 0.7)),
-    u("/payme", 0.8),
     u("/tatudesk", 0.8),
   ];
 }
