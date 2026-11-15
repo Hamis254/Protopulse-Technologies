@@ -4,6 +4,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { formatKES } from "@/lib/utils";
+import { stockState, stockLabel } from "@/lib/stock";
 
 export function productOrderMessage(product) {
   const price = formatKES(product.price);
@@ -27,7 +28,7 @@ export function ProductCard({ product }) {
       <CardContent className="flex-1 p-3 pt-4 sm:p-5">
         <div className="mb-2 flex items-center justify-between gap-2">
           <Badge variant="secondary">{product.category}</Badge>
-          {!product.inStock && <Badge variant="destructive">Out of stock</Badge>}
+          {stockState(product) !== "in" && <Badge variant="destructive">{stockState(product) === "out" ? "Out of stock" : stockLabel(product)}</Badge>}
         </div>
         <h3 className="break-words text-sm font-semibold leading-snug sm:text-base">
           <Link href={`/shop/${product.slug}`} className="hover:underline underline-offset-4">{product.name}</Link>

@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { getProductBySlug, listProducts } from "@/lib/store";
 import { categoryByName, SITE } from "@/lib/site";
 import { formatKES } from "@/lib/utils";
+import { stockState, stockLabel } from "@/lib/stock";
 
 export const dynamic = "force-dynamic";
 
@@ -42,12 +43,13 @@ export default async function ProductPage({ params }) {
         category: product.category,
         brand: { "@type": "Brand", name: SITE.name },
         ...(product.image ? { image: product.image } : {}),
+        ...(product.sku ? { sku: product.sku } : {}),
         ...(product.price ? {
           offers: {
             "@type": "Offer",
             priceCurrency: "KES",
             price: product.price,
-            availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            availability: stockState(product) === "out" ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
             url: `${SITE.url}/shop/${product.slug}`,
             seller: { "@type": "Organization", name: SITE.name },
           },
@@ -70,7 +72,7 @@ export default async function ProductPage({ params }) {
           <Badge>{product.category}</Badge>
           <h1 className="mt-3 text-2xl font-bold md:text-4xl">{product.name}</h1>
           {price && <p className="mt-4 font-mono text-2xl font-semibold">{price}</p>}
-          <p className="mt-1 text-sm text-muted-foreground">{product.inStock ? "In stock. Confirm availability on WhatsApp." : "Currently out of stock. Message us and we will source it."}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{stockState(product) === "out" ? "Currently out of stock. Message us and we will source it." : `${stockLabel(product)}. Confirm availability on WhatsApp.`}</p>
           <p className="mt-6 max-w-prose leading-7">{product.description}</p>
           <WhatsAppButton size="lg" className="mt-8 hidden md:inline-flex" message={productOrderMessage(product)} />
           <p className="mt-4 text-sm text-muted-foreground">Looking for project ideas that use this part? See our <Link href="/projects" className="underline underline-offset-4">student project ideas</Link>.</p>

@@ -1,0 +1,392 @@
+[
+  {
+    "id": "course-1",
+    "slug": "electronics-fundamentals",
+    "title": "Electronics Fundamentals",
+    "level": "Beginner",
+    "duration": "3 weeks",
+    "price": null,
+    "published": true,
+    "image": "",
+    "summary": "Start from zero: voltage, current, resistance, components, the multimeter and reading datasheets. Every later course builds on this one.",
+    "lessons": [
+      {
+        "title": "Voltage, current and resistance",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": true,
+        "id": "course-1-l0"
+      },
+      {
+        "title": "Using a multimeter and bench power supply",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-1-l1"
+      },
+      {
+        "title": "Resistors, capacitors and diodes",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-1-l2"
+      },
+      {
+        "title": "Transistors and MOSFETs",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-1-l3"
+      },
+      {
+        "title": "Reading datasheets",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-1-l4"
+      },
+      {
+        "title": "ESD safety in the workshop",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-1-l5"
+      }
+    ]
+  },
+  {
+    "id": "course-2",
+    "slug": "arduino-programming-from-zero",
+    "title": "Arduino Programming from Zero",
+    "level": "Beginner",
+    "duration": "5 weeks",
+    "price": null,
+    "published": true,
+    "image": "",
+    "summary": "Learn C++ for Arduino and build real circuits: digital and analog I/O, PWM, non-blocking code, interrupts, sensors and displays.",
+    "lessons": [
+      {
+        "title": "Setting up the Arduino IDE and your first sketch",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": true,
+        "id": "course-2-l0"
+      },
+      {
+        "title": "Digital input and output",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-2-l1"
+      },
+      {
+        "title": "Analog input and PWM",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-2-l2"
+      },
+      {
+        "title": "Non-blocking code with millis()",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-2-l3"
+      },
+      {
+        "title": "Interrupts and timers",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-2-l4"
+      },
+      {
+        "title": "I2C, SPI and UART",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-2-l5"
+      },
+      {
+        "title": "Sensors, displays and SD cards",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-2-l6"
+      }
+    ]
+  },
+  {
+    "id": "course-3",
+    "slug": "esp32-iot-wifi-bluetooth",
+    "title": "ESP32 & ESP8266: WiFi, Bluetooth and IoT",
+    "level": "Intermediate",
+    "duration": "5 weeks",
+    "price": null,
+    "published": true,
+    "image": "",
+    "summary": "Build connected devices with ESP32 and ESP8266: web servers, MQTT, cloud dashboards, BLE, FreeRTOS, deep sleep and OTA updates.",
+    "lessons": [
+      {
+        "title": "ESP32 and ESP8266 overview and setup",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": true,
+        "id": "course-3-l0"
+      },
+      {
+        "title": "WiFi and web servers",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-3-l1"
+      },
+      {
+        "title": "WebSockets and live dashboards",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-3-l2"
+      },
+      {
+        "title": "MQTT and cloud platforms",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-3-l3"
+      },
+      {
+        "title": "Bluetooth and BLE",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-3-l4"
+      },
+      {
+        "title": "FreeRTOS tasks and deep sleep",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-3-l5"
+      },
+      {
+        "title": "OTA updates and firmware security",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-3-l6"
+      }
+    ]
+  },
+  {
+    "id": "course-4",
+    "slug": "pcb-design-and-soldering",
+    "title": "PCB Design and Professional Soldering",
+    "level": "Intermediate",
+    "duration": "4 weeks",
+    "price": null,
+    "published": true,
+    "image": "",
+    "summary": "Design schematics and PCBs in EasyEDA, order boards, and master through-hole, SMD, hot air and micro-soldering.",
+    "lessons": [
+      {
+        "title": "EasyEDA schematics",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": true,
+        "id": "course-4-l0"
+      },
+      {
+        "title": "PCB layout and Gerber files",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-4-l1"
+      },
+      {
+        "title": "Ordering PCBs",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-4-l2"
+      },
+      {
+        "title": "Through-hole soldering",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-4-l3"
+      },
+      {
+        "title": "SMD soldering techniques",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-4-l4"
+      },
+      {
+        "title": "Hot air rework and BGA reballing",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-4-l5"
+      },
+      {
+        "title": "Micro-soldering under a microscope",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-4-l6"
+      }
+    ]
+  },
+  {
+    "id": "course-5",
+    "slug": "phone-and-laptop-repair",
+    "title": "Phone and Laptop Board-Level Repair",
+    "level": "Advanced",
+    "duration": "12 weeks",
+    "price": null,
+    "published": true,
+    "image": "",
+    "summary": "Systematic fault finding, power and charging circuits, smartphone and laptop repair, firmware flashing, BIOS, GPU reflow and data recovery.",
+    "lessons": [
+      {
+        "title": "Systematic fault finding",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": true,
+        "id": "course-5-l0"
+      },
+      {
+        "title": "Reading boardview files and schematics",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-5-l1"
+      },
+      {
+        "title": "Short-circuit isolation and power rails",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-5-l2"
+      },
+      {
+        "title": "USB-C, charging and battery circuits",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-5-l3"
+      },
+      {
+        "title": "Smartphone screens, ports and cameras",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-5-l4"
+      },
+      {
+        "title": "Firmware flashing, ADB and Fastboot",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-5-l5"
+      },
+      {
+        "title": "Laptop power and EC faults",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-5-l6"
+      },
+      {
+        "title": "BIOS, GPU reflow and data recovery",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-5-l7"
+      }
+    ]
+  },
+  {
+    "id": "course-6",
+    "slug": "workshop-setup-and-repair-business",
+    "title": "Workshop Setup and Repair Business",
+    "level": "Beginner",
+    "duration": "2 weeks",
+    "price": null,
+    "published": true,
+    "image": "",
+    "summary": "Set up a working electronics or repair workshop: tools by budget, sourcing parts, spotting counterfeits, pricing jobs, job cards and warranty.",
+    "lessons": [
+      {
+        "title": "Tools by budget level",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": true,
+        "id": "course-6-l0"
+      },
+      {
+        "title": "Sourcing parts and spotting counterfeits",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-6-l1"
+      },
+      {
+        "title": "Pricing repair jobs",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-6-l2"
+      },
+      {
+        "title": "Job cards, warranty and customer care",
+        "summary": "",
+        "videoUrl": "",
+        "duration": "",
+        "isPreview": false,
+        "id": "course-6-l3"
+      }
+    ]
+  }
+]

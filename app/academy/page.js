@@ -4,7 +4,10 @@ import { JsonLd } from "@/components/json-ld";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import Link from "next/link";
 import { ACADEMY } from "@/lib/academy";
+import { listCourses } from "@/lib/courses-store";
+import { formatKES } from "@/lib/utils";
 import { SITE } from "@/lib/site";
 
 export const metadata = {
@@ -13,7 +16,10 @@ export const metadata = {
   alternates: { canonical: "/academy" },
 };
 
-export default function AcademyPage() {
+export const revalidate = 300;
+
+export default async function AcademyPage() {
+  const courses = await listCourses({ onlyPublished: true });
   return (
     <>
       <JsonLd data={{
@@ -43,6 +49,30 @@ export default function AcademyPage() {
           <WhatsAppButton size="lg" className="w-full sm:w-auto" message="Hello ProtoPulse, I would like to enroll in the Academy. Please share the details." >Enroll on WhatsApp</WhatsAppButton>
           <Button asChild variant="outline" size="lg" className="w-full sm:w-auto"><a href={`mailto:${SITE.email}?subject=Academy%20enrollment`}>Email to enroll</a></Button>
         </div>
+
+        {courses.length > 0 && (
+          <section aria-labelledby="courses-heading">
+            <h2 id="courses-heading" className="mt-16 text-2xl font-semibold md:text-3xl">Courses</h2>
+            <p className="mt-2 max-w-2xl text-muted-foreground">Pick a course, or take the full programme below. Each course has video lessons and a hands-on project.</p>
+            <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {courses.map((c) => (
+                <li key={c.id}>
+                  <Link href={`/academy/courses/${c.slug}`} className="group flex h-full flex-col border bg-card p-5 hover:border-primary">
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge variant="secondary">{c.level}</Badge>
+                      {c.duration && <span className="text-xs text-muted-foreground">{c.duration}</span>}
+                    </div>
+                    <h3 className="mt-3 text-lg font-semibold underline-offset-4 group-hover:underline">{c.title}</h3>
+                    <p className="mt-2 flex-1 text-sm text-muted-foreground">{c.summary}</p>
+                    <p className="mt-4 text-xs text-muted-foreground">
+                      {c.lessons.length} lessons{c.price ? ` · ${formatKES(c.price)}` : ""}
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <h2 className="mt-16 text-2xl font-semibold md:text-3xl">Course syllabus: 12 modules</h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">Every module builds on the previous one and ends with a practical project. You do not move on without hands-on evidence.</p>

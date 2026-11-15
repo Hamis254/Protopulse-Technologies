@@ -3,78 +3,174 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { isAdmin, login, logout } from "@/lib/auth";
-import { addProduct, deleteProduct, updateProduct } from "@/lib/store";
+import { adminUrl } from "@/lib/admin-path";
+import { addProduct, deleteProduct, updateProduct, adjustStock } from "@/lib/store";
+import {
+  addCourse, updateCourse, deleteCourse, addLesson, updateLesson, deleteLesson,
+} from "@/lib/courses-store";
 import { CATEGORIES } from "@/lib/site";
+import { parseVideo } from "@/lib/video";
 
 async function requireAdmin() {
-  if (!(await isAdmin())) redirect("/admin");
+  if (!(await isAdmin())) redirect(adminUrl());
 }
 
 function refresh() {
-  revalidatePath("/");
-  revalidatePath("/shop");
-  revalidatePath("/admin");
+  revalidatePath("/", "layout");
+}
+
+function back(path, message) {
+  const sep = path.includes("?") ? "&" : "?";
+  redirect(adminUrl(path) + (message ? `${sep}message=${encodeURIComponent(message)}` : ""));
+}
+
+const str = (fd, k) => String(fd.get(k) ?? "").trim();
+function intOrNull(fd, k) {
+  const raw = str(fd, k);
+  if (raw === "") return { value: null };
+  const n = Math.round(Number(raw));
+  if (!Number.isFinite(n) || n < 0) return { error: true };
+  return { value: n };
 }
 
 export async function loginAction(formData) {
-  const ok = await login(String(formData.get("password") || ""));
-  redirect(ok ? "/admin" : "/admin?error=1");
+  const result = await login(str(formData, "password"));
+  if (result === "ok") redirect(adminUrl());
+  redirect(adminUrl(`?error=${result}`));
 }
 
 export async function logoutAction() {
   await logout();
-  redirect("/admin");
+  redirect(adminUrl());
+}
+
+// ---------- Products ----------
+function readProduct(fd, returnTo) {
+  const name = str(fd, "name");
+  const description = str(fd, "description");
+  const category = str(fd, "category");
+  const image = str(fd, "image");
+  const sku = str(fd, "sku");
+  const price = intOrNull(fd, "price");
+  const stock = intOrNull(fd, "stock");
+  if (!name || !description || !CATEGORIES.some((c) => c.name === category)) back(returnTo, "Name, description and category are required");
+  if (price.error) back(returnTo, "Price must be a positive number");
+  if (stock.error) back(returnTo, "Stock must be a whole number, 0 or more");
+  if (image && !/^https?:\/\//i.test(image)) back(returnTo, "Image must be a full link starting with https://");
+  return {
+    name, description, category, image, sku,
+    price: price.value,
+    stock: stock.value,
+    inStock: fd.get("inStock") === "on",
+    featured: fd.get("featured") === "on",
+  };
 }
 
 export async function addProductAction(formData) {
   await requireAdmin();
-  const name = String(formData.get("name") || "").trim();
-  const description = String(formData.get("description") || "").trim();
-  const category = String(formData.get("category") || "");
-  const priceRaw = String(formData.get("price") || "").trim();
-  const image = String(formData.get("image") || "").trim();
-
-  if (!name || !description || !CATEGORIES.some((c) => c.name === category)) {
-    redirect("/admin?message=Name%2C%20description%20and%20category%20are%20required");
-  }
-  const price = priceRaw === "" ? null : Math.round(Number(priceRaw));
-  if (price !== null && (!Number.isFinite(price) || price < 0)) {
-    redirect("/admin?message=Price%20must%20be%20a%20positive%20number");
-  }
-  if (image && !/^https?:\/\//i.test(image)) {
-    redirect("/admin?message=Image%20must%20be%20a%20full%20link%20starting%20with%20https%3A%2F%2F");
-  }
-
-  await addProduct({
-    name,
-    description,
-    category,
-    price,
-    image,
-    inStock: formData.get("inStock") === "on",
-    featured: formData.get("featured") === "on",
-  });
+  await addProduct(readProduct(formData, ""));
   refresh();
-  redirect("/admin?message=Product%20added");
+  back("", "Product added");
 }
 
-export async function toggleStockAction(formData) {
+export async function updateProductAction(formData) {
   await requireAdmin();
-  await updateProduct(String(formData.get("id")), { inStock: formData.get("inStock") !== "true" });
+  const id = str(formData, "id");
+  await updateProduct(id, readProduct(formData, ""));
   refresh();
-  redirect("/admin");
+  back("", "Product saved");
+}
+
+export async function adjustStockAction(formData) {
+  await requireAdmin();
+  const delta = Number(str(formData, "delta"));
+  if (Number.isFinite(delta) && delta !== 0) await adjustStock(str(formData, "id"), Math.trunc(delta));
+  refresh();
+  back("");
 }
 
 export async function toggleFeaturedAction(formData) {
   await requireAdmin();
-  await updateProduct(String(formData.get("id")), { featured: formData.get("featured") !== "true" });
+  await updateProduct(str(formData, "id"), { featured: str(formData, "featured") !== "true" });
   refresh();
-  redirect("/admin");
+  back("");
 }
 
 export async function deleteProductAction(formData) {
   await requireAdmin();
-  await deleteProduct(String(formData.get("id")));
+  await deleteProduct(str(formData, "id"));
   refresh();
-  redirect("/admin?message=Product%20deleted");
+  back("", "Product deleted");
+}
+
+// ---------- Courses ----------
+function readCourse(fd, returnTo) {
+  const title = str(fd, "title");
+  const summary = str(fd, "summary");
+  const level = str(fd, "level") || "Beginner";
+  const duration = str(fd, "duration");
+  const image = str(fd, "image");
+  const price = intOrNull(fd, "price");
+  if (!title || !summary) back(returnTo, "Title and summary are required");
+  if (price.error) back(returnTo, "Price must be a positive number");
+  if (image && !/^https?:\/\//i.test(image)) back(returnTo, "Image must be a full link starting with https://");
+  return { title, summary, level, duration, image, price: price.value, published: fd.get("published") === "on" };
+}
+
+export async function addCourseAction(formData) {
+  await requireAdmin();
+  await addCourse(readCourse(formData, "/courses"));
+  refresh();
+  back("/courses", "Course added");
+}
+
+export async function updateCourseAction(formData) {
+  await requireAdmin();
+  const id = str(formData, "id");
+  await updateCourse(id, readCourse(formData, `/courses/${id}`));
+  refresh();
+  back(`/courses/${id}`, "Course saved");
+}
+
+export async function deleteCourseAction(formData) {
+  await requireAdmin();
+  await deleteCourse(str(formData, "id"));
+  refresh();
+  back("/courses", "Course deleted");
+}
+
+function readLesson(fd, returnTo) {
+  const title = str(fd, "title");
+  const summary = str(fd, "summary");
+  const videoUrl = str(fd, "videoUrl");
+  const duration = str(fd, "duration");
+  if (!title) back(returnTo, "Lesson title is required");
+  if (videoUrl && !parseVideo(videoUrl)) {
+    back(returnTo, "Video link must be an https YouTube or Vimeo link, or a direct .mp4 / .webm link");
+  }
+  return { title, summary, videoUrl, duration, isPreview: fd.get("isPreview") === "on" };
+}
+
+export async function addLessonAction(formData) {
+  await requireAdmin();
+  const courseId = str(formData, "courseId");
+  await addLesson(courseId, readLesson(formData, `/courses/${courseId}`));
+  refresh();
+  back(`/courses/${courseId}`, "Lesson added");
+}
+
+export async function updateLessonAction(formData) {
+  await requireAdmin();
+  const courseId = str(formData, "courseId");
+  await updateLesson(courseId, str(formData, "lessonId"), readLesson(formData, `/courses/${courseId}`));
+  refresh();
+  back(`/courses/${courseId}`, "Lesson saved");
+}
+
+export async function deleteLessonAction(formData) {
+  await requireAdmin();
+  const courseId = str(formData, "courseId");
+  await deleteLesson(courseId, str(formData, "lessonId"));
+  refresh();
+  back(`/courses/${courseId}`, "Lesson deleted");
 }
