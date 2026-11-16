@@ -35,7 +35,7 @@ export function SiteFooter() {
           <div>
             <p className="mb-3 font-semibold">Learn and build</p>
             <ul className="space-y-2 text-sm text-primary-foreground/80">
-              <li><Link className="inline-block py-1 hover:underline" href="/about">About ProtoPulse</Link></li>
+              <li><Link className="inline-block py-1 hover:underline" href="/about">About</Link></li>
               <li><Link className="inline-block py-1 hover:underline" href="/services">Services</Link></li>
               <li><Link className="inline-block py-1 hover:underline" href="/contact">Contact</Link></li>
               <li><Link className="inline-block py-1 hover:underline" href="/academy">ProtoPulse Academy</Link></li>

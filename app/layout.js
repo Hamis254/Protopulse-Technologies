@@ -10,8 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 
-const description =
-  "ProtoPulse Technologies in Nairobi, Kenya: Arduino and ESP32 prices, electronic components, student project ideas, Arduino programming and electronics repair courses, and software like PayMe and TatuDesk school management system.";
+const description = SITE.description;
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
@@ -20,6 +19,7 @@ export const metadata = {
     template: "%s | ProtoPulse Technologies",
   },
   description,
+  icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
   applicationName: SITE.name,
   keywords: [
     "ProtoPulse Technologies", "Arduino price in Kenya", "ESP32 price in Kenya", "electronic components Kenya",
@@ -57,20 +57,22 @@ export default function RootLayout({ children }) {
               url: SITE.url,
               email: SITE.email,
               telephone: SITE.phone,
-              logo: `${SITE.url}/icon.svg`,
-              description: "Electronics R&D, prototyping, embedded systems, an online electronics academy, a components shop and software products in Kenya.",
+              logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png`, width: 512, height: 512 },
+              image: `${SITE.url}/logo.png`,
+              description: SITE.description,
+              founder: { "@type": "Person", name: SITE.founder },
               areaServed: "KE",
               address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
               contactPoint: [{ "@type": "ContactPoint", contactType: "customer service", telephone: SITE.phone, email: SITE.email, areaServed: "KE", availableLanguage: ["en", "sw"] }],
-              knowsAbout: ["Electronics engineering", "Embedded systems", "Arduino", "ESP32", "PCB design", "Electronics repair", "Software development"],
-              sameAs: [SITE.payme, SITE.tatudesk],
+              knowsAbout: ["Electronics", "Arduino", "ESP32", "Embedded systems", "IoT", "PCB design", "Electronics repair"],
+              ...(SITE.social.length ? { sameAs: SITE.social } : {}),
             },
             {
               "@type": "WebSite",
               "@id": `${SITE.url}/#website`,
               url: SITE.url,
               name: SITE.name,
-              alternateName: "ProtoPulse",
+              alternateName: ["ProtoPulse", "ProtoPulse Kenya"],
               inLanguage: "en-KE",
               publisher: { "@id": `${SITE.url}/#org` },
               potentialAction: { "@type": "SearchAction", target: `${SITE.url}/shop?q={search_term_string}`, "query-input": "required name=search_term_string" },
