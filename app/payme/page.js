@@ -39,8 +39,9 @@ export default function PayMePage() {
       <div className="container py-12">
         <div className="flex flex-wrap items-center gap-3">
           <WhatsAppButton size="lg" className="w-full sm:w-auto" message="Hello ProtoPulse, I am interested in PayMe for my business.">Ask about PayMe</WhatsAppButton>
-          <Button size="lg" variant="default" className="w-full sm:w-auto" disabled aria-disabled="true">Get PayMe</Button>
-          <span className="text-sm font-medium text-muted-foreground">Coming soon</span>
+          <Button size="lg" variant="default" className="w-full sm:w-auto" asChild>
+            <a href="/get-payme.html">Get PayMe</a>
+          </Button>
         </div>
         <h2 className="mt-14 text-2xl font-semibold md:text-3xl">What PayMe does</h2>
         <div className="mt-6 grid border-t md:grid-cols-2">
