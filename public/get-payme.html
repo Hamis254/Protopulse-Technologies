@@ -109,7 +109,6 @@
 
     <div id="app-links">
       <a class="btn" id="dl-main" href="#">Download for Android</a>
-      <a class="alt" id="dl-old" href="#">Older phone? Get the 32-bit version</a>
       <p class="hint">Android phones only. If asked, allow installs from this source.</p>
     </div>
 
@@ -133,7 +132,6 @@
       // EDIT THESE THREE LINES FOR EACH NEW RELEASE
       var BASE = 'https://downloads.protopulsetechnologies.co.ke';
       var MAIN_APK = 'https://github.com/Hamis254/payme-mobile/releases/download/v1.0.0/payme.apk';
-      var FILE_32 = 'payme.apk';
 
       var ua = navigator.userAgent || '';
       // TikTok, Instagram, Facebook and Snapchat in-app browsers, and any Android WebView
@@ -142,7 +140,6 @@
       var isIOS = /iPhone|iPad|iPod/i.test(ua);
 
       document.getElementById('dl-main').href = MAIN_APK;
-      document.getElementById('dl-old').href = BASE + '/' + FILE_32;
 
       if (isIOS) {
         document.getElementById('app-links').hidden = true;
