@@ -28,5 +28,7 @@ export default async function sitemap() {
     ...GUIDES.map((g) => u(`/guides/${g.slug}`, 0.7)),
     u("/payme", 0.8),
     u("/tatudesk", 0.8),
+    u("/privacy", 0.3),
+    u("/terms", 0.3),
   ];
 }

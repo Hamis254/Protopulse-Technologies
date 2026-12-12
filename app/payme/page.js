@@ -8,6 +8,7 @@ export const metadata = {
   title: "PayMe: POS and Business Management App for Kenyan Small Businesses",
   description: "PayMe by ProtoPulse Technologies is a point of sale and financial management app for Kenyan SMEs: sales, stock, credit, hire purchase, expenses, M-Pesa payments and verified statements.",
   alternates: { canonical: "/payme" },
+  openGraph: { images: [{ url: "/payme-og.png", width: 1200, height: 630, alt: "PayMe logo on a blue background" }] },
 };
 
 const FEATURES = [
@@ -37,11 +38,14 @@ export default function PayMePage() {
         <p>PayMe helps shops and small businesses record sales, manage stock and credit, track expenses and download statements they can trust. Built in Nairobi by ProtoPulse Technologies.</p>
       </PageIntro>
       <div className="container py-12">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-5">
+          <img src="/payme-logo.png" alt="PayMe logo" width={96} height={96} className="h-20 w-20 rounded-2xl md:h-24 md:w-24" />
+          <div className="flex flex-wrap items-center gap-3">
           <WhatsAppButton size="lg" className="w-full sm:w-auto" message="Hello ProtoPulse, I am interested in PayMe for my business.">Ask about PayMe</WhatsAppButton>
           <Button size="lg" variant="default" className="w-full sm:w-auto" asChild>
             <a href="/get-payme.html">Get PayMe</a>
           </Button>
+          </div>
         </div>
         <h2 className="mt-14 text-2xl font-semibold md:text-3xl">What PayMe does</h2>
         <div className="mt-6 grid border-t md:grid-cols-2">
