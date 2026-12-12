@@ -132,7 +132,7 @@
     (function () {
       // EDIT THESE THREE LINES FOR EACH NEW RELEASE
       var BASE = 'https://downloads.protopulsetechnologies.co.ke';
-      var FILE_64 = 'payme-1.0.0-arm64-v8a.apk';
+      var MAIN_APK = 'https://github.com/Hamis254/payme-mobile/releases/download/v1.0.0/payme.apk';
       var FILE_32 = 'payme.apk';
 
       var ua = navigator.userAgent || '';
@@ -141,7 +141,7 @@
       var inApp = /musical_ly|trill_|BytedanceWebview|AppName\/ultralite|TikTok|Instagram|FBAN|FBAV|FB_IAB|Snapchat|;\s*wv\)/i.test(ua);
       var isIOS = /iPhone|iPad|iPod/i.test(ua);
 
-      document.getElementById('dl-main').href = BASE + '/' + FILE_64;
+      document.getElementById('dl-main').href = MAIN_APK;
       document.getElementById('dl-old').href = BASE + '/' + FILE_32;
 
       if (isIOS) {

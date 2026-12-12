@@ -14,6 +14,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: { absolute: "ProtoPulse Technologies | Arduino, ESP32 Components, Project Ideas & Electronics Academy Kenya" },
+  description: "ProtoPulse Technologies: where impossibles are made possible. The Home of Innovations. Arduino and ESP32 components, custom prototypes, an online electronics academy, and PayMe, the point of sale app for Kenyan small businesses.",
   alternates: { canonical: "/" },
 };
 
@@ -32,6 +33,11 @@ export default async function Home() {
       <section className="relative overflow-hidden bg-primary text-primary-foreground">
         <TraceBackdrop />
         <div className="container relative py-14 sm:py-20 md:py-28">
+          <div className="mb-6 max-w-3xl border-l-4 border-accent pl-5">
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-accent sm:text-base">ProtoPulse Technologies</p>
+            <p className="mt-1 font-display text-2xl font-bold leading-snug sm:text-3xl md:text-4xl">Where impossibles are made possible.</p>
+            <p className="mt-2 text-base text-primary-foreground/80 sm:text-lg">The Home of Innovations</p>
+          </div>
           <h1 className="max-w-3xl text-[2rem] font-bold leading-tight sm:text-5xl md:text-6xl">
             Electronics engineering, embedded systems and prototyping in Kenya
           </h1>
@@ -89,8 +95,7 @@ export default async function Home() {
             <p className="mt-3 text-muted-foreground">Record sales, track stock, manage credit and hire purchase, log expenses and download verified statements. Built for Kenyan small businesses.</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Button asChild><Link href="/payme">About PayMe</Link></Button>
-              <Button variant="outline" disabled aria-disabled="true">Get this software</Button>
-              <span className="text-sm font-medium text-muted-foreground">Coming soon</span>
+              <Button variant="outline" asChild><Link href="/get-payme.html">Download for Android</Link></Button>
             </div>
           </div>
           <div className="border bg-card p-8">

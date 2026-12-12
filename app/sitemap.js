@@ -10,6 +10,9 @@ export const revalidate = 3600;
 export default async function sitemap() {
   const now = new Date();
   const u = (path, priority = 0.7) => ({ url: `${SITE.url}${path}`, lastModified: now, priority });
+  // PayMe pages carry the app logo so search engines can show it with the listing.
+  const payLogo = [`${SITE.url}/payme-logo.png`];
+  const withLogo = (path, priority) => ({ ...u(path, priority), images: payLogo });
   const products = await listProducts();
   const courses = await listCourses({ onlyPublished: true });
   return [
@@ -26,7 +29,8 @@ export default async function sitemap() {
     ...PROJECTS.map((p) => u(`/projects/${p.slug}`, 0.7)),
     u("/guides", 0.8),
     ...GUIDES.map((g) => u(`/guides/${g.slug}`, 0.7)),
-    u("/payme", 0.8),
+    withLogo("/payme", 0.8),
+    withLogo("/get-payme.html", 0.9),
     u("/tatudesk", 0.8),
     u("/privacy", 0.3),
     u("/terms", 0.3),

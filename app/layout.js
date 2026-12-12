@@ -53,7 +53,7 @@ export default function RootLayout({ children }) {
               "@id": `${SITE.url}/#org`,
               name: SITE.name,
               alternateName: "ProtoPulse",
-              slogan: SITE.tagline,
+              slogan: `${SITE.slogan}. ${SITE.tagline}.`,
               url: SITE.url,
               email: SITE.email,
               telephone: SITE.phone,
