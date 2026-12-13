@@ -43,7 +43,7 @@ export default function PayMePage() {
           <div className="flex flex-wrap items-center gap-3">
           <WhatsAppButton size="lg" className="w-full sm:w-auto" message="Hello ProtoPulse, I am interested in PayMe for my business.">Ask about PayMe</WhatsAppButton>
           <Button size="lg" variant="default" className="w-full sm:w-auto" asChild>
-            <a href="/get-payme.html">Get PayMe</a>
+            <a href="https://get.protopulsetechnologies.co.ke/download">Download PayMe for Android</a>
           </Button>
           </div>
         </div>
@@ -57,6 +57,7 @@ export default function PayMePage() {
           ))}
         </div>
         <p className="mt-10 max-w-2xl text-muted-foreground">PayMe is one of two flagship software products from ProtoPulse Technologies, alongside the <a className="underline underline-offset-4" href="/tatudesk">TatuDesk school management system</a>.</p>
+        <p className="mt-4 max-w-2xl text-muted-foreground">Full details, install steps and reviews are on the PayMe website: <a className="font-medium text-foreground underline underline-offset-4" href="https://get.protopulsetechnologies.co.ke">payme: stock and sales app for shops in Kenya</a>.</p>
       </div>
     </>
   );
